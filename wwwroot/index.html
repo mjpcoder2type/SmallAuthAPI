@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SmallAuthAPI In The House!</title>
+    <link rel="stylesheet" href="AuthAPI.css">
+    </head>
+    <body>
+        <form id="loginForm">
+            <label for="unameForm">Please enter username:</label>
+            <input id="unameForm" autocomplete="username" required autofocus>
+            <br />
+            <label for="pwordForm">Please enter password:</label>
+            <input id="pwordForm" type="password" autocomplete= "current-password" required>
+            <br />
+            <button type="submit">Try Your Luck!</button>
+            
+        </form>
+    </body>
+
+    <script>
+        const AccessForm = document.getElementById("loginForm");
+
+        AccessForm.addEventListener("submit", async (event) => 
+        {
+            event.preventDefault();
+
+            try 
+            {
+                const APIResponse = await fetch("/api/login",
+                    {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json"},
+                        body: JSON.stringify({ username:AccessForm.unameForm.value, password:AccessForm.pwordForm.value})
+                    });
+
+                    if (APIResponse.ok)
+                    {
+                        location.replace("YouDidIt.html");
+                        return;
+                    }
+
+                    alert(APIResponse.status === 401 ? "You have not succeeded...try once more my pet!" : "Of course the server doesn't really like you like that!");
+            } catch {
+                alert("Couldn't access the server...what a pity of pities!");
+            }
+
+            AccessForm.reset();
+            AccessForm.unameForm.focus();
+        });
+
+    </script>
+
+
+</html>

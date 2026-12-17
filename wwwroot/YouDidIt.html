@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width" initial-scale="1.0">
+    <title>You Win The Biggest Cookie...no pun intended</title>
+    <link rel="stylesheet" href="AuthAPI.css">
+    </head>
+
+    <body>
+        <main>
+            <h1>You have succeeded.  How do you like those shiny apples?!</h1>
+            <div class="WinnersInAction">
+                <button id="GoBack">Go BACK</button><br />
+                <button id="CloseWindow">Close Window</button>
+            </div>
+            <p id="InCaseOfBrowser" role="status"></p>
+
+        </main>
+
+        <script>
+            document.getElementById("GoBack").addEventListener("click", () => 
+            {
+                location.replace("index.html");
+            });
+
+            document.getElementById("CloseWindow").addEventListener("click", () => 
+            {
+                window.close();
+                setTimeout(() =>
+            {
+                document.getElementById("InCaseOfBrowser").textContent="Broswer won't allow the window to close...";
+            }, 500);
+            });
+        </script>
+    </body>
+</html>
